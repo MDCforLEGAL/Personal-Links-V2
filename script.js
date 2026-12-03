@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MDC — Links
+   ReuXs — Links
    Vanilla JS: wind particles, circular avatar visualizer, music + beat map,
    typewriter, reveal-on-scroll, link send animations, bfcache recovery.
    ========================================================================== */
@@ -129,7 +129,7 @@
   function startTyping() {
     if (!nameEl || !bioEl) return;
     clearTypingTimers();
-    var name = nameEl.getAttribute("data-text") || "MDC";
+    var name = nameEl.getAttribute("data-text") || "ReuXs";
     var bio = bioEl.getAttribute("data-text") || "";
     if (caret) caret.classList.remove("is-done");
     nameEl.textContent = "";
@@ -900,7 +900,7 @@
      a plain tap still opens the controls.
      ------------------------------------------------------------------------ */
 
-  var NP_POS_KEY = "mdc:np-pos";
+  var NP_POS_KEY = "reuxs:np-pos";
   var npDrag = null;
   var npPos = null;
   var npDragEndedAt = 0;
