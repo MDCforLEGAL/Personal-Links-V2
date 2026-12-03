@@ -268,9 +268,9 @@
     var sg = streak.getContext("2d");
 
     sg.save();
-    sg.shadowColor = "rgba(170, 240, 255, 0.85)";
+    sg.shadowColor = "rgba(255, 196, 168, 0.8)";
     sg.shadowBlur = 9;
-    sg.fillStyle = "rgba(235, 252, 255, 0.5)";
+    sg.fillStyle = "rgba(255, 243, 236, 0.5)";
     sg.beginPath();
     sg.moveTo(4, 24);
     sg.quadraticCurveTo(132, 18, 250, 22);
@@ -281,9 +281,9 @@
     sg.restore();
 
     var core = sg.createLinearGradient(0, 0, 256, 0);
-    core.addColorStop(0, "rgba(190, 245, 255, 0)");
-    core.addColorStop(0.45, "rgba(205, 246, 255, 0.18)");
-    core.addColorStop(0.8, "rgba(235, 252, 255, 0.72)");
+    core.addColorStop(0, "rgba(255, 220, 204, 0)");
+    core.addColorStop(0.45, "rgba(255, 232, 222, 0.18)");
+    core.addColorStop(0.8, "rgba(255, 244, 238, 0.72)");
     core.addColorStop(1, "rgba(255, 255, 255, 0.95)");
     sg.fillStyle = core;
     sg.beginPath();
@@ -296,8 +296,8 @@
 
     var head = sg.createRadialGradient(248, 24, 0, 248, 24, 8);
     head.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-    head.addColorStop(0.5, "rgba(225, 252, 255, 0.5)");
-    head.addColorStop(1, "rgba(190, 240, 255, 0)");
+    head.addColorStop(0.5, "rgba(255, 232, 222, 0.5)");
+    head.addColorStop(1, "rgba(255, 210, 190, 0)");
     sg.fillStyle = head;
     sg.fillRect(238, 14, 20, 20);
 
@@ -309,9 +309,9 @@
     var dg = dot.getContext("2d");
     var halo = dg.createRadialGradient(16, 16, 0, 16, 16, 16);
     halo.addColorStop(0, "rgba(255, 255, 255, 1)");
-    halo.addColorStop(0.22, "rgba(225, 252, 255, 0.7)");
-    halo.addColorStop(0.55, "rgba(170, 240, 255, 0.2)");
-    halo.addColorStop(1, "rgba(170, 240, 255, 0)");
+    halo.addColorStop(0.22, "rgba(255, 236, 226, 0.7)");
+    halo.addColorStop(0.55, "rgba(255, 190, 160, 0.2)");
+    halo.addColorStop(1, "rgba(255, 180, 150, 0)");
     dg.fillStyle = halo;
     dg.beginPath();
     dg.arc(16, 16, 16, 0, TAU);
@@ -434,7 +434,7 @@
 
       if (p.depth > 0.58) {
         windCtx.globalAlpha = Math.min(0.85, 0.18 + p.alpha * alphaMul);
-        windCtx.fillStyle = "rgba(240, 253, 255, 1)";
+        windCtx.fillStyle = "rgba(255, 246, 240, 1)";
         windCtx.beginPath();
         windCtx.ellipse(p.x, y, 0.8 + p.width * 0.42, 0.45 + p.width * 0.24, tilt, 0, TAU);
         windCtx.fill();
@@ -474,10 +474,10 @@
     vizCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     vizGradient = vizCtx.createLinearGradient(0, 0, size, size);
-    vizGradient.addColorStop(0, "rgba(210, 250, 255, 0.92)");
-    vizGradient.addColorStop(0.35, "rgba(103, 232, 249, 1)");
-    vizGradient.addColorStop(0.72, "rgba(34, 211, 238, 0.95)");
-    vizGradient.addColorStop(1, "rgba(59, 130, 246, 0.92)");
+    vizGradient.addColorStop(0, "rgba(255, 234, 214, 0.92)");
+    vizGradient.addColorStop(0.35, "rgba(255, 150, 104, 1)");
+    vizGradient.addColorStop(0.72, "rgba(255, 77, 58, 0.95)");
+    vizGradient.addColorStop(1, "rgba(216, 31, 42, 0.92)");
   }
 
   function drawViz(dt) {
@@ -497,17 +497,17 @@
 
       vizCtx.beginPath();
       vizCtx.arc(center, center, radius + 12 + intensity * 12, 0, TAU);
-      vizCtx.strokeStyle = "rgba(34, 211, 238, " + (0.05 + intensity * 0.1) + ")";
+      vizCtx.strokeStyle = "rgba(255, 77, 58, " + (0.05 + intensity * 0.1) + ")";
       vizCtx.lineWidth = 14 + intensity * 22;
-      vizCtx.shadowColor = "rgba(34, 211, 238, 0.55)";
+      vizCtx.shadowColor = "rgba(255, 77, 58, 0.55)";
       vizCtx.shadowBlur = 18 + intensity * 26;
       vizCtx.stroke();
 
       vizCtx.beginPath();
       vizCtx.arc(center, center, radius, 0, TAU);
-      vizCtx.strokeStyle = "rgba(103, 232, 249, " + (0.16 + intensity * 0.25) + ")";
+      vizCtx.strokeStyle = "rgba(255, 150, 104, " + (0.16 + intensity * 0.25) + ")";
       vizCtx.lineWidth = 5 + intensity * 9;
-      vizCtx.shadowColor = "rgba(34, 211, 238, 0.9)";
+      vizCtx.shadowColor = "rgba(255, 71, 48, 0.9)";
       vizCtx.shadowBlur = 12 + intensity * 22;
       vizCtx.stroke();
       vizCtx.restore();
@@ -572,9 +572,9 @@
         var inner = barBase + 1;
         var outer = barBase + 2 + level * maxBar;
         var mix = i / VIZ_BARS;
-        var red = Math.round(103 + (147 - 103) * mix);
-        var green = Math.round(232 + (197 - 232) * mix);
-        var blue = Math.round(249 + (253 - 249) * mix);
+        var red = 255;
+        var green = Math.round(96 + (196 - 96) * mix);
+        var blue = Math.round(64 + (126 - 64) * mix);
         vizCtx.strokeStyle = "rgb(" + red + "," + green + "," + blue + ")";
         vizCtx.globalAlpha = alphaBase * (0.55 + level * 0.45);
         vizCtx.beginPath();
@@ -588,7 +588,7 @@
 
     vizCtx.beginPath();
     vizCtx.arc(center, center, Math.max(1, base - 4), 0, TAU);
-    vizCtx.strokeStyle = "rgba(210, 245, 255, " + (0.1 + intensity * 0.14) + ")";
+    vizCtx.strokeStyle = "rgba(255, 205, 180, " + (0.1 + intensity * 0.14) + ")";
     vizCtx.lineWidth = 1;
     vizCtx.stroke();
   }
@@ -890,12 +890,154 @@
       musicPanel.setAttribute("aria-hidden", panelOpen ? "false" : "true");
       if ("inert" in musicPanel) musicPanel.inert = !panelOpen;
     }
+    if (panelOpen) anchorPanel();
     syncAudioUI();
   }
 
+  /* ------------------------------------------------------------------------
+     Draggable now-playing control
+     The pill that starts the music can be dragged anywhere in the viewport;
+     a plain tap still opens the controls.
+     ------------------------------------------------------------------------ */
+
+  var NP_POS_KEY = "mdc:np-pos";
+  var npDrag = null;
+  var npPos = null;
+  var npDragEndedAt = 0;
+
+  function clampNpPos(left, top) {
+    var margin = 8;
+    var rect = npBtn.getBoundingClientRect();
+    var maxLeft = Math.max(margin, window.innerWidth - rect.width - margin);
+    var maxTop = Math.max(margin, window.innerHeight - rect.height - margin);
+    return {
+      left: Math.min(Math.max(margin, left), maxLeft),
+      top: Math.min(Math.max(margin, top), maxTop)
+    };
+  }
+
+  function applyNpPos(left, top) {
+    if (!npBtn) return;
+    npPos = clampNpPos(left, top);
+    npBtn.style.left = npPos.left + "px";
+    npBtn.style.top = npPos.top + "px";
+    npBtn.style.right = "auto";
+    if (panelOpen) anchorPanel();
+  }
+
+  function anchorPanel() {
+    if (!musicPanel || !npBtn) return;
+    if (!npPos) {
+      musicPanel.style.left = "";
+      musicPanel.style.top = "";
+      musicPanel.style.right = "";
+      musicPanel.style.transformOrigin = "";
+      return;
+    }
+    var margin = 8;
+    var gap = 8;
+    var rect = npBtn.getBoundingClientRect();
+    var width = musicPanel.offsetWidth;
+    var height = musicPanel.offsetHeight;
+    var left = rect.left;
+    if (left + width > window.innerWidth - margin) left = window.innerWidth - width - margin;
+    if (left < margin) left = margin;
+    var top = rect.bottom + gap;
+    if (top + height > window.innerHeight - margin) top = rect.top - height - gap;
+    if (top < margin) top = margin;
+    musicPanel.style.left = left + "px";
+    musicPanel.style.top = top + "px";
+    musicPanel.style.right = "auto";
+    musicPanel.style.transformOrigin = rect.left < window.innerWidth / 2 ? "top left" : "top right";
+  }
+
+  function saveNpPos() {
+    if (!npPos) return;
+    try {
+      window.localStorage.setItem(NP_POS_KEY, JSON.stringify(npPos));
+    } catch (err) {
+      /* Private mode or storage disabled: the pill still drags for this visit. */
+    }
+  }
+
+  function restoreNpPos() {
+    var raw = null;
+    try {
+      raw = window.localStorage.getItem(NP_POS_KEY);
+    } catch (err) {
+      return;
+    }
+    if (!raw) return;
+    var parsed = null;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (err) {
+      return;
+    }
+    if (!parsed || typeof parsed.left !== "number" || typeof parsed.top !== "number") return;
+    applyNpPos(parsed.left, parsed.top);
+  }
+
   if (npBtn) {
+    restoreNpPos();
+
+    npBtn.addEventListener("pointerdown", function (event) {
+      if (event.button !== undefined && event.button !== 0) return;
+      var rect = npBtn.getBoundingClientRect();
+      npDrag = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        left: rect.left,
+        top: rect.top,
+        moved: false
+      };
+      if (npBtn.setPointerCapture) {
+        try {
+          npBtn.setPointerCapture(event.pointerId);
+        } catch (err) {
+          /* Pointer capture is optional. */
+        }
+      }
+    });
+
+    npBtn.addEventListener("pointermove", function (event) {
+      if (!npDrag || event.pointerId !== npDrag.id) return;
+      var dx = event.clientX - npDrag.x;
+      var dy = event.clientY - npDrag.y;
+      if (!npDrag.moved) {
+        if (Math.abs(dx) + Math.abs(dy) < 6) return;
+        npDrag.moved = true;
+        npBtn.classList.add("is-dragging");
+        setPanel(false);
+      }
+      if (event.cancelable) event.preventDefault();
+      applyNpPos(npDrag.left + dx, npDrag.top + dy);
+    });
+
+    var endNpDrag = function (event) {
+      if (!npDrag) return;
+      if (event && event.type !== "lostpointercapture" && event.pointerId !== npDrag.id) return;
+      var moved = npDrag.moved;
+      npDrag = null;
+      npBtn.classList.remove("is-dragging");
+      if (moved) {
+        npDragEndedAt = performance.now();
+        saveNpPos();
+      }
+    };
+
+    npBtn.addEventListener("pointerup", endNpDrag);
+    npBtn.addEventListener("pointercancel", endNpDrag);
+    npBtn.addEventListener("lostpointercapture", endNpDrag);
+
+    window.addEventListener("resize", function () {
+      if (npPos) applyNpPos(npPos.left, npPos.top);
+    }, { passive: true });
+
     npBtn.addEventListener("click", function (event) {
       event.stopPropagation();
+      if (performance.now() - npDragEndedAt < 400) return;
       setPanel(!panelOpen);
     });
   }
